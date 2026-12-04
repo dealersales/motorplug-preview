@@ -118,15 +118,82 @@ body a:not(.btn):not(.nav-link):not(.page-link):hover {
     color: var(--mp-text) !important;
 }
 
-/* Orange blocks keep black text - white on #FFA060 fails contrast. */
+/* Orange blocks keep black text - white on #FFA060 fails contrast.
+   NOTE: .text-bg-primary-d is NOT an orange block, it is the black footer.
+   It was wrongly listed here and turned the whole footer black-on-black. */
 .text-bg-secondary,
 .text-bg-secondary-l,
 .text-bg-secondary-d,
-.text-bg-primary-d,
 .bg-secondary,
 .bg-secondary-l,
 .bg-secondary-d {
     color: #000000 !important;
+}
+
+/* The dark shells: black or warm-black backgrounds, so text goes light. */
+.text-bg-primary-d,
+.bg-primary-d {
+    background-color: var(--mp-black) !important;
+    color: var(--mp-text) !important;
+}
+
+/* The nav strip carries text-bg-secondary, which is orange now that secondary
+   is the accent - orange links on an orange bar were 1.1:1. Keep the bar black
+   and let the links stay orange. */
+#nav .offcanvas-body.text-bg-secondary,
+#nav .offcanvas-body {
+    background-color: var(--mp-black) !important;
+    color: var(--mp-text) !important;
+}
+#nav .offcanvas-header.bg-secondary-d {
+    background-color: var(--mp-surface) !important;
+    color: var(--mp-text) !important;
+}
+
+/* The active nav item keeps an orange pill from the template, so its label must
+   go black rather than stay accent-coloured. */
+#nav nav li.active > a,
+#nav nav li > a.nav-link.active,
+#nav nav li > a.nav-link.show {
+    background-color: var(--mp-accent) !important;
+    color: #000000 !important;
+}
+
+/* VDP tab strip: the template's .nav-link.show/.nav-tabs rules assume a light
+   page and leave the tab labels at #2e2e2e on black. */
+.nav-tabs .nav-link,
+.nav-tabs button.nav-link {
+    color: var(--mp-text) !important;
+    border-color: var(--mp-border) !important;
+    background-color: transparent !important;
+}
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-link.show,
+.nav-tabs button.nav-link.active,
+.nav-tabs button.nav-link.show {
+    background-color: var(--mp-accent) !important;
+    color: #000000 !important;
+    border-color: var(--mp-accent) !important;
+}
+
+/* The template's accordion tokens are a light grey panel with dark text, which
+   survived the re-theme as bright blocks in the FAQ. */
+.accordion {
+    --bs-accordion-bg: var(--mp-surface);
+    --bs-accordion-color: var(--mp-text);
+    --bs-accordion-btn-color: var(--mp-text);
+    --bs-accordion-btn-bg: var(--mp-surface);
+    --bs-accordion-border-color: var(--mp-border);
+    --bs-accordion-active-bg: var(--mp-accent);
+    --bs-accordion-active-color: #000000;
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+.accordion .accordion-button:not(.collapsed) {
+    background-color: var(--mp-accent) !important;
+    color: #000000 !important;
+}
+.accordion .accordion-body {
+    color: var(--mp-text) !important;
 }
 
 /* ---------- type -------------------------------------------------------- */
@@ -310,6 +377,20 @@ section.text-bg-primary-l {
     background-color: var(--mp-surface-l) !important;
     color: var(--mp-text) !important;
     border-color: var(--mp-border) !important;
+}
+
+/* The lazy-loaded Google Map iframe is a pale grey before it paints, which reads
+   as a white hole in the footer. Give it the dark surface as a placeholder. */
+iframe.lazyload,
+iframe[data-src*="google.com/maps"] {
+    background-color: var(--mp-surface) !important;
+}
+
+/* WhatsApp brand teal (#128c7e) gives white text only 4.14:1. A shade darker
+   keeps the brand recognisable and clears AA. */
+.btn-whatsapp {
+    background-color: #0F7A6D !important;
+    border-color: #0F7A6D !important;
 }
 
 /* Print stays light regardless of the screen theme. */
