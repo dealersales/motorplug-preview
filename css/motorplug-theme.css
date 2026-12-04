@@ -393,6 +393,36 @@ iframe[data-src*="google.com/maps"] {
     border-color: #0F7A6D !important;
 }
 
+/* Hero CTA: Service sits between Browse and Finance. Black fill with a white
+   border so it still reads against the hero photograph. */
+.mp-btn-service {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+.mp-btn-service:hover,
+.mp-btn-service:focus-visible {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+/* Popular Makes: these cards sat on the section's own dark surface with no
+   edge, so they read as loose text rather than links. */
+.mp-make-card {
+    background-color: var(--mp-surface-l) !important;
+    color: var(--mp-text) !important;
+    border: 1px solid var(--mp-border) !important;
+}
+.mp-make-card:hover,
+.mp-make-card:focus-visible {
+    background-color: var(--mp-surface) !important;
+    border-color: var(--mp-accent) !important;
+}
+.mp-make-card .h5 {
+    color: var(--mp-accent-l);
+}
+
 /* Print stays light regardless of the screen theme. */
 @media print {
     html, body { background: #fff !important; color: #000 !important; }
