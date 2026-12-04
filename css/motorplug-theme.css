@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Motorplug — black & muted-orange theme
+   --------------------------------------------------------------------------
+   The dealer's current site runs a dark treatment: pure black page, white
+   body text, warm near-black surfaces (#1a1208 / #1f1610) and a muted orange
+   accent (#FFA060 / #FFB070 / #FF8E48).
+
+   The template's accent family is already swapped at source in style.css, so
+   this sheet only handles the surfaces, text and control contrast that a
+   red->orange substitution can't reach. Loaded after critical.css and
+   style.css so it wins on equal specificity.
+   ========================================================================== */
+
+:root {
+    --mp-black:        #000000;
+    --mp-surface:      #1a1208;   /* warm near-black - cards          */
+    --mp-surface-l:    #1f1610;   /* inputs, raised panels            */
+    --mp-surface-d:    #120c05;   /* recessed / table stripes         */
+    --mp-shell:        #0d0a06;   /* section alternation              */
+    --mp-accent:       #FFA060;
+    --mp-accent-l:     #FFB070;
+    --mp-accent-d:     #FF8E48;
+    --mp-text:         #ffffff;
+    --mp-text-muted:   #c9beb2;
+    --mp-border:       rgba(255, 160, 96, 0.35);
+
+    /* Bootstrap surfaces derive from these. Leaving --bs-body-bg at its default
+       white is what made the VDP description tab (.vdp-tab-content), the finance
+       card and the "How to Buy" panels render white-on-white. */
+    --bs-body-bg:      #000000;
+    --bs-body-color:   #ffffff;
+    --bs-emphasis-color: #ffffff;
+    --bs-secondary-color: #c9beb2;
+    --bs-secondary-bg: #1f1610;
+    --bs-tertiary-bg:  #1a1208;
+
+    /* Bootstrap's danger red leaks through on a few badges and the hero rule.
+       Point it at the accent so nothing on the page is off-palette. */
+    --bs-danger:       #FF8E48;
+    --bs-danger-rgb:   255, 142, 72;
+}
+
+.bg-danger,
+.text-bg-danger,
+.badge.bg-danger {
+    background-color: var(--mp-accent-d) !important;
+    color: #000000 !important;
+}
+.btn-danger {
+    background-color: var(--mp-accent-d) !important;
+    border-color: var(--mp-accent-d) !important;
+    color: #000000 !important;
+}
+.text-danger { color: var(--mp-accent-d) !important; }
+
+/* ---------- page shell -------------------------------------------------- */
+html,
+body {
+    background-color: var(--mp-black) !important;
+    color: var(--mp-text) !important;
+}
+
+body a:not(.btn):not(.nav-link):not(.page-link) {
+    color: var(--mp-accent);
+}
+body a:not(.btn):not(.nav-link):not(.page-link):hover {
+    color: var(--mp-accent-l);
+}
+
+/* ---------- surfaces ---------------------------------------------------- */
+.bg-background,
+.bg-background-l,
+.bg-background-d,
+.bg-white,
+.bg-light {
+    background-color: var(--mp-black) !important;
+}
+
+.bg-card      { background-color: var(--mp-surface)   !important; }
+.bg-card-l    { background-color: var(--mp-surface-l) !important; }
+.bg-card-d    { background-color: var(--mp-surface-d) !important; }
+
+.bg-primary-l { background-color: var(--mp-shell)     !important; }
+
+/* Anything that painted itself light now carries white text instead of the
+   template's #2e2e2e, which would vanish on the dark surfaces. The text-bg-*
+   utilities set background AND colour in one rule, so both need overriding -
+   colouring the text white without darkening the surface gives white-on-white. */
+.text-bg-background,
+.text-bg-background-l,
+.text-bg-background-d,
+.text-bg-white {
+    background-color: var(--mp-black) !important;
+    color: var(--mp-text) !important;
+}
+.text-bg-card {
+    background-color: var(--mp-surface) !important;
+    color: var(--mp-text) !important;
+}
+.text-bg-card-l {
+    background-color: var(--mp-surface-l) !important;
+    color: var(--mp-text) !important;
+}
+.text-bg-card-d {
+    background-color: var(--mp-surface-d) !important;
+    color: var(--mp-text) !important;
+}
+.text-bg-light {
+    background-color: var(--mp-surface-l) !important;
+    color: var(--mp-text) !important;
+}
+.text-bg-primary-l {
+    background-color: var(--mp-shell) !important;
+    color: var(--mp-text) !important;
+}
+.text-bg-primary {
+    background-color: var(--mp-black) !important;
+    color: var(--mp-text) !important;
+}
+
+/* Orange blocks keep black text - white on #FFA060 fails contrast. */
+.text-bg-secondary,
+.text-bg-secondary-l,
+.text-bg-secondary-d,
+.text-bg-primary-d,
+.bg-secondary,
+.bg-secondary-l,
+.bg-secondary-d {
+    color: #000000 !important;
+}
+
+/* ---------- type -------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--mp-accent-d);
+}
+
+/* ...except where the heading sits on an orange panel. */
+.text-bg-secondary :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.text-bg-secondary-l :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6),
+.text-bg-secondary-d :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+    color: #000000;
+}
+
+.text-muted,
+.small.text-muted,
+.text-body-secondary {
+    color: var(--mp-text-muted) !important;
+}
+
+.text-dark { color: var(--mp-text) !important; }
+
+/* ---------- buttons ----------------------------------------------------- */
+.btn-primary {
+    background-color: var(--mp-accent) !important;
+    border-color: var(--mp-accent) !important;
+    color: #000000 !important;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--mp-accent-l) !important;
+    border-color: var(--mp-accent-l) !important;
+    color: #000000 !important;
+}
+
+.btn-secondary {
+    background-color: var(--mp-accent-d) !important;
+    border-color: var(--mp-accent-d) !important;
+    color: #000000 !important;
+}
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active {
+    background-color: var(--mp-accent) !important;
+    border-color: var(--mp-accent) !important;
+    color: #000000 !important;
+}
+
+.btn-dark {
+    background-color: var(--mp-surface-l) !important;
+    border-color: var(--mp-border) !important;
+    color: var(--mp-text) !important;
+}
+.btn-dark:hover {
+    background-color: var(--mp-accent) !important;
+    border-color: var(--mp-accent) !important;
+    color: #000000 !important;
+}
+
+.btn-outline-primary {
+    border-color: var(--mp-accent) !important;
+    color: var(--mp-accent) !important;
+}
+.btn-outline-primary:hover {
+    background-color: var(--mp-accent) !important;
+    color: #000000 !important;
+}
+
+/* ---------- forms ------------------------------------------------------- */
+.form-control,
+.form-select,
+.input,
+textarea,
+select {
+    background-color: var(--mp-surface-l) !important;
+    border-color: var(--mp-border) !important;
+    color: var(--mp-text) !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+    color: var(--mp-accent) !important;
+    opacity: 0.75;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--mp-surface-l) !important;
+    border-color: var(--mp-accent) !important;
+    color: var(--mp-text) !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 160, 96, 0.25) !important;
+}
+
+.form-label,
+label {
+    color: var(--mp-text) !important;
+}
+
+/* ---------- chrome ------------------------------------------------------ */
+.navbar,
+header,
+#header {
+    background-color: var(--mp-black) !important;
+}
+
+.navbar .nav-link {
+    color: var(--mp-accent-l) !important;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-item.active > .nav-link {
+    color: var(--mp-accent-d) !important;
+}
+
+.border,
+.border-top,
+.border-bottom,
+.border-start,
+.border-end {
+    border-color: var(--mp-border) !important;
+}
+
+hr,
+.divider {
+    border-color: var(--mp-border) !important;
+}
+
+.dropdown-menu,
+.offcanvas,
+.modal-content {
+    background-color: var(--mp-surface) !important;
+    color: var(--mp-text) !important;
+    border-color: var(--mp-border) !important;
+}
+
+.offcanvas .accordion-item,
+.accordion-item {
+    background-color: var(--mp-surface) !important;
+    color: var(--mp-text) !important;
+}
+
+/* Tables on the stock/vehicle pages */
+.table {
+    --bs-table-color: var(--mp-text);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--mp-border);
+    color: var(--mp-text) !important;
+}
+
+/* The template paints alternating section shells with bg-primary-l; on a black
+   page that reads as a seam rather than a band. Warm it instead. */
+section.bg-primary-l,
+section.text-bg-primary-l {
+    background-color: var(--mp-shell) !important;
+}
+
+/* Footer sits on text-bg-primary-d (pure black) - keep it black, orange rule. */
+#footer {
+    border-top: 3px solid var(--mp-accent);
+}
+
+/* The template paints two rotated bands under the hero: a white one and an
+   accent one, to fake a torn-paper edge. On a black page the white band reads
+   as a bright seam, so it goes black and only the orange band shows. */
+.Home #hero-wrap:before {
+    background: var(--mp-black) !important;
+}
+
+/* Bootstrap's .card defaults to a light surface and dark text; on the dark
+   theme the service tiles and any other plain .card came out white with
+   accent-orange headings, which is unreadable. */
+.card {
+    background-color: var(--mp-surface) !important;
+    color: var(--mp-text) !important;
+    border-color: var(--mp-border) !important;
+}
+.card-header,
+.card-footer {
+    background-color: var(--mp-surface-l) !important;
+    color: var(--mp-text) !important;
+    border-color: var(--mp-border) !important;
+}
+
+/* Print stays light regardless of the screen theme. */
+@media print {
+    html, body { background: #fff !important; color: #000 !important; }
+    h1, h2, h3, h4, h5, h6 { color: #000 !important; }
+}
