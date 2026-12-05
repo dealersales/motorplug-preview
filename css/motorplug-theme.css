@@ -137,25 +137,57 @@ body a:not(.btn):not(.nav-link):not(.page-link):hover {
     color: var(--mp-text) !important;
 }
 
-/* The nav strip carries text-bg-secondary, which is orange now that secondary
-   is the accent - orange links on an orange bar were 1.1:1. Keep the bar black
-   and let the links stay orange. */
+/* The nav strip is the menu: light orange with black text. The template's
+   text-bg-secondary made it orange once secondary became the accent, and the
+   links were orange on top of that. */
+#nav .navbar,
 #nav .offcanvas-body.text-bg-secondary,
 #nav .offcanvas-body {
-    background-color: var(--mp-black) !important;
-    color: var(--mp-text) !important;
+    background-color: var(--mp-accent-l) !important;
+    color: #000000 !important;
 }
 #nav .offcanvas-header.bg-secondary-d {
-    background-color: var(--mp-surface) !important;
-    color: var(--mp-text) !important;
+    background-color: var(--mp-accent-l) !important;
+    color: #000000 !important;
+}
+#nav .navbar .nav-item:not(.active) > .nav-link,
+#nav .offcanvas-body .nav-item:not(.active) > .nav-link {
+    color: #000000 !important;
+}
+#nav .navbar .nav-item:not(.active) > .nav-link:hover,
+#nav .navbar .nav-item:not(.active) > .nav-link:focus,
+#nav .offcanvas-body .nav-item:not(.active) > .nav-link:hover,
+#nav .offcanvas-body .nav-item:not(.active) > .nav-link:focus {
+    color: #000000 !important;
+    background-color: rgba(0, 0, 0, .10) !important;
+}
+/* btn-close-white is a white glyph; on the light bar it needs to be dark. */
+#nav .offcanvas-header .btn-close-white {
+    filter: none !important;
 }
 
-/* The active nav item keeps an orange pill from the template, so its label must
-   go black rather than stay accent-coloured. */
-#nav nav li.active > a,
+/* The active page keeps a black pill so it still reads on the orange bar.
+   These selectors carry enough specificity to beat the black link colour set
+   above, which otherwise painted the label black on the black pill. */
+#nav .navbar li.active > a.nav-link,
+#nav .navbar li.active > a,
+#nav .navbar li > a.nav-link.active,
+#nav .navbar li > a.nav-link.show,
+#nav nav li.active > a.nav-link,
 #nav nav li > a.nav-link.active,
 #nav nav li > a.nav-link.show {
-    background-color: var(--mp-accent) !important;
+    background-color: var(--mp-black) !important;
+    color: #ffffff !important;
+}
+
+/* Mobile details bar: same light orange, and its links must go black - they
+   were text-white on orange at about 1.9:1. */
+#details-bar-mobile {
+    background-color: var(--mp-accent-l) !important;
+    color: #000000 !important;
+}
+#details-bar-mobile a,
+#details-bar-mobile .text-white {
     color: #000000 !important;
 }
 
@@ -421,6 +453,80 @@ iframe[data-src*="google.com/maps"] {
 }
 .mp-make-card .h5 {
     color: var(--mp-accent-l);
+}
+
+/* ---------- hero ---------------------------------------------------------- */
+/* The dealer's own forecourt photo, bright, as their current site shows it. The
+   template's flat 50% black scrim turned a daylight shot into a dusk one, so it
+   becomes a left-weighted gradient: dark enough for the headline, clear on the
+   right where the cars are. */
+#hero-wrap #hero.cover-50:before {
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, .58) 0%,
+        rgba(0, 0, 0, .34) 48%,
+        rgba(0, 0, 0, .08) 100%) !important;
+}
+@media (max-width: 767.98px) {
+    /* The mobile caption is centred across the full width, so it needs an even
+       scrim rather than a gradient. */
+    #hero-wrap #hero.cover-50:before {
+        background: rgba(0, 0, 0, .55) !important;
+    }
+}
+
+/* White caption over a photographic hero needs a soft shadow: the photo now
+   runs bright (that is the point), and the white signage sits directly behind
+   the headline. A shadow fixes the bright patches without dimming the image. */
+#hero-search .hero-caption h1,
+#hero-search .hero-caption p {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .92), 0 4px 22px rgba(0, 0, 0, .72);
+}
+
+/* ---------- light orange bands ------------------------------------------- */
+/* Every Car Backed by Our Promise: light orange ground, black text and icons,
+   white cards so the three promises still read as cards. */
+.mp-promise {
+    background-color: var(--mp-accent-l) !important;
+    color: #000000 !important;
+}
+.mp-promise h2,
+.mp-promise p,
+.mp-promise .lead,
+.mp-promise .h5,
+.mp-promise .card .h5 {
+    color: #000000 !important;
+}
+.mp-promise .text-secondary {
+    color: #000000 !important;
+}
+.mp-promise .divider {
+    border-color: rgba(0, 0, 0, .35) !important;
+}
+.mp-promise .card {
+    background-color: #ffffff !important;
+    border-color: rgba(0, 0, 0, .15) !important;
+    color: #000000 !important;
+}
+
+/* Footer travel times: light orange band with black figures and black icons. */
+.mp-directions {
+    background-color: var(--mp-accent-l) !important;
+    color: #000000 !important;
+}
+.mp-directions .h4,
+.mp-directions .fs-5,
+.mp-directions b {
+    color: #000000 !important;
+}
+.mp-directions svg path {
+    fill: #000000 !important;
+}
+
+/* BookMyGarage renders a white widget, so its card has to be white as well -
+   a white iframe inside a dark card reads as a hole in the page. */
+.mp-widget-card {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, .10) !important;
 }
 
 /* Print stays light regardless of the screen theme. */
